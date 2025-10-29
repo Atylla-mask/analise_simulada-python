@@ -1,0 +1,162 @@
+# ============================================================================= 
+# 🚀 Painel de Análise - Titanic
+# ============================================================================= 
+ 
+
+# ----------------------------------------------------------------------------- 
+# ♠ Bibliotecas
+# ----------------------------------------------------------------------------- 
+import pandas as pd 
+import plotly.express as px 
+import streamlit as st 
+
+
+# ----------------------------------------------------------------------------- 
+# ⚙️ Configurações da pagína 
+# ----------------------------------------------------------------------------- 
+st.set_page_config(page_title= "Paínel de Habitantes", page_icon= "📊", layout= "wide") 
+
+
+# ----------------------------------------------------------------------------- 
+# 🎨 Estilo global 
+# ----------------------------------------------------------------------------- 
+st.markdown(""" 
+    <style> 
+        .big-font { font-size: 22px !important; font-weight: bold; } 
+        .metric-card { 
+            background: linear-gradient(135deg, #111827, #1E3A8A); 
+            padding: 20px; 
+            border-radius: 15px; 
+            color: white; 
+            text-align: center; 
+            box-shadow: 0px 0px 8px rgba(0,0,0,0.5); 
+            min-height: 200px;      /* altura mínima igual */ 
+            display: flex;          /* centraliza verticalmente */ 
+            flex-direction: column; 
+            justify-content: center; 
+        }
+        .title { 
+            text-align: left; 
+            color: #F9FAFB; 
+            font-size: 36px; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+        } 
+        .sub { 
+            color: #9CA3AF; 
+            font-size: 18px; 
+            margin-bottom: 30px;
+        } 
+    </style> 
+""", unsafe_allow_html=True) 
+
+
+# ----------------------------------------------------------------------------- 
+# lista de apresentação 
+# ----------------------------------------------------------------------------- 
+idade = [72, 37, 59, 18, 64, 25, 78, 42, 30, 55, 
+              46, 80, 51, 28, 33, 67, 49, 40, 60, 22, 
+              35, 70, 53, 66, 47, 58, 44, 26, 63, 79, 
+              21, 71, 56, 43, 32, 38, 27, 74, 52, 61, 
+              23, 77, 29, 19, 68, 41, 34, 39, 75, 57, 
+              76, 24, 31, 48, 20, 65, 62, 50, 45, 73, 
+              68, 54, 30, 79, 33, 21, 71, 46, 64, 19, 
+              25, 70, 58, 43, 55, 37, 80, 67, 22, 40, 
+              26, 59, 72, 28, 77, 53, 31, 49, 75, 38, 
+              20, 56, 34, 42, 23, 74, 24, 60, 66, 27] 
+
+habitantes =['Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 
+'Feminino', 'Masculino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 
+'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Masculino', 'Feminino', 
+'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 
+'Masculino', 'Feminino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 
+'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 
+'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 
+'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 
+'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Masculino', 'Feminino',
+'Feminino', 'Masculino', 'Masculino', 'Feminino', 'Feminino', 'Masculino', 'Feminino', 'Masculino', 'Masculino', 'Feminino' 
+] 
+
+
+# ----------------------------------------------------------------------------- 
+# 📥 Carregamento de dados 
+# ----------------------------------------------------------------------------- 
+df = pd.DataFrame({ 
+    "idade": idade, 
+    "habitantes": habitantes
+}) 
+
+
+# ----------------------------------------------------------------------------- 
+# 🧭 Cabeçalho 
+# ----------------------------------------------------------------------------- 
+
+
+st.markdown("<div class='title'>Análise Interativa - Habitantes</div>", unsafe_allow_html=True) 
+st.markdown("<div class='sub'>Explorando os gráficos abaixo, você entenderá a distribuição de idade dos moradores da cidade.</div>", unsafe_allow_html=True) 
+
+
+# ----------------------------------------------------------------------------- 
+# 🧮 KPIs 
+# ----------------------------------------------------------------------------- 
+
+ 
+total = len(df) 
+idade = df["idade"].mean()
+
+idade_media = df["idade"].mean() 
+idade_media_masculina = df[df["habitantes"] == "Masculino"]["idade"].mean() 
+idade_media_feminina = df[df["habitantes"] == "Feminino"]["idade"].mean() 
+
+mulheres = (df["habitantes"] == "Feminino").sum() 
+homens = (df["habitantes"] == "Masculino").sum() 
+
+col1, col2, col3, col4 = st.columns(4) 
+
+col1.markdown(f"<div class='metric-card'><h4>Total Habitantes</h4><p class='big-font'>{total:,}</p></div>", unsafe_allow_html=True) 
+col2.markdown(f"<div class='metric-card'><h4>Idade Média</h4><p class='big-font'>{idade_media:.0f}</p></div>", unsafe_allow_html=True) 
+col3.markdown(f"<div class='metric-card'><h4>Idade Média</h4><h4> Masculina / Feminina</h4><p class='big-font'>{idade_media_masculina:.0f} / {idade_media_feminina:.0f}</p></div>", unsafe_allow_html=True) 
+col4.markdown(f"<div class='metric-card'><h4>Mulheres / Homens</h4><p class='big-font'>{mulheres} / {homens}</p></div>", unsafe_allow_html=True) 
+
+
+# ----------------------------------------------------------------------------- 
+# 📈 Gráficos principais 
+# ----------------------------------------------------------------------------- 
+
+
+col1, col2 = st.columns(2) 
+
+
+
+# Gráfico 1 - Distribuição de idade por gênero 
+fig1 = px.histogram( 
+    df, x="idade", nbins=20, color="habitantes",
+    title="Distribuição Etária por Gênero", 
+    color_discrete_sequence=px.colors.sequential.Agsunset   # ["#ff4daf", "#2c67f2"] 
+) 
+
+fig1.update_layout( 
+    template="plotly_dark", 
+    xaxis_title="Idade", 
+    yaxis_title="Quantidade", 
+    font=dict(color="white") 
+) 
+
+col1.plotly_chart(fig1, use_container_width=True) 
+
+ 
+
+ 
+# Gráfico 2 - Gênero (pizza) 
+df_genero = df["habitantes"].value_counts().reset_index() 
+df_genero.columns = ["habitantes", "Quantidade"] 
+fig2 = px.pie( 
+    df_genero, names="habitantes", values="Quantidade", 
+    title="Percentual por Gênero", 
+    color_discrete_sequence=px.colors.sequential.Agsunset, 
+    hole=0.4 
+) 
+ 
+fig2.update_traces(textinfo="percent+label", pull=[0.01, 0.01]) 
+col2.plotly_chart(fig2, use_container_width=True) 
+ 
